@@ -569,16 +569,16 @@ Status: CHECKMATE
 
 ### 11. Extensibility Points
 
-|What|How|
-|---|---|
-|**Castling**|Add `hasMoved` to `King`/`Rook`; handle in `Game.makeMove` as a special move|
-|**En passant**|Use last entry of `moveHistory` to validate in `Pawn`|
-|**Pawn promotion**|After move, if pawn reaches last row, replace piece with chosen type|
-|**Undo**|Pop `Move` from history and call `board.undoMove(...)`|
-|**Chess variants**|Subclass `Board` to change the setup, add new `Piece` subclasses|
-|**Move notation (PGN)**|Convert `(row, col)` ↔ `e2`/`e4` in a separate `NotationUtil`|
-|**Timers**|Add a `Clock` per player, checked in `Game.makeMove`|
-|**AI player**|Generate legal moves (reuse `hasLegalMove` loop) and pick one by strategy|
+| What                    | How                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| **Castling**            | Add `hasMoved` to `King`/`Rook`; handle in `Game.makeMove` as a special move |
+| **En passant**          | Use last entry of `moveHistory` to validate in `Pawn`                        |
+| **Pawn promotion**      | After move, if pawn reaches last row, replace piece with chosen type         |
+| **Undo**                | Pop `Move` from history and call `board.undoMove(...)`                       |
+| **Chess variants**      | Subclass `Board` to change the setup, add new `Piece` subclasses             |
+| **Move notation (PGN)** | Convert `(row, col)` ↔ `e2`/`e4` in a separate `NotationUtil`                |
+| **Timers**              | Add a `Clock` per player, checked in `Game.makeMove`                         |
+| **AI player**           | Generate legal moves (reuse `hasLegalMove` loop) and pick one by strategy    |
 
 ---
 
